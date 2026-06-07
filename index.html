@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Devit</title>
+  <link rel="manifest" href="manifest.json">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-[#0b0f19] text-gray-200 min-h-screen font-sans">
+
+  <div id="app" class="max-w-md mx-auto px-4 pb-8">
+
+    <header id="app-header" class="sticky top-0 z-50 py-4 mb-6">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <span id="header-icon" class="text-2xl text-[#00f0ff]"><i class="fas fa-dumbbell"></i></span>
+          <h1 id="header-title" class="text-lg font-black tracking-widest text-white">
+            <span class="text-[#00f0ff]">Devit</span>
+          </h1>
+        </div>
+        <span id="header-version" class="text-xs font-mono text-gray-500 tracking-wider">
+          <i class="fas fa-shield-halved text-[#00ff88] ml-1"></i>v-for ka3bela
+        </span>
+      </div>
+    </header>
+
+    <section id="safety-card" class="mb-6"></section>
+
+    <section id="today-card" class="mb-8"></section>
+
+    <section id="checklist-section" class="mb-8">
+      <div id="checklist-header" class="flex items-center justify-between mb-4">
+        <h2 id="checklist-title" class="text-sm font-black tracking-widest text-white">
+          <i class="fas fa-list-check text-[#a03cff] ml-2"></i>قائمة تجهيز شنطة التمرين
+        </h2>
+        <span id="item-count" class="text-[10px] font-mono text-gray-500"></span>
+      </div>
+
+      <form id="checklist-form" class="flex gap-2 mb-4">
+       <input id="item-input" type="text" placeholder="...مثال: أربطة رسغ، حزام، كفوف" class="flex-1 px-4 py-3 rounded-lg text-sm font-mono bg-white text-black placeholder-gray-400 transition-all duration-200" required>
+        <button id="add-btn" type="submit" class="px-5 py-3 rounded-lg text-white text-sm font-bold tracking-wider transition-all duration-200">
+          <i class="fas fa-plus"></i>
+        </button>
+      </form>
+
+      <div id="list-container" class="max-h-[280px] overflow-y-auto pr-1">
+        <ul id="gear-list" class="space-y-1.5"></ul>
+      </div>
+
+      <div id="empty-state" class="hidden flex-col items-center justify-center py-10 text-center">
+        <span class="text-4xl text-gray-700 mb-3"><i class="far fa-square"></i></span>
+        <p class="text-sm font-mono text-gray-600">لا توجد معدات مسجلة</p>
+        <p class="text-[11px] font-mono text-gray-700 mt-1">أضف أول عنصر من الأعلى</p>
+      </div>
+    </section>
+
+    <section id="week-section">
+      <div id="week-header" class="flex items-center justify-between mb-4">
+        <h2 id="week-title" class="text-sm font-black tracking-widest text-white">
+          <i class="fas fa-calendar-days text-[#00f0ff] ml-2"></i>الجدول الأسبوعي الكامل
+        </h2>
+        <span id="week-hint" class="text-[10px] font-mono text-gray-500">انتقاد · تمرير</span>
+      </div>
+      <div id="week-slider" class="flex gap-3 overflow-x-auto snap-x snap-mandatory pb-2"></div>
+    </section>
+
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
